@@ -30,10 +30,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="mb-8">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Every reel, reviewed.</h1>
-      </section>
-
+      <h1 className="sr-only">Movies</h1>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5">
         {movies
           ? movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)

@@ -95,6 +95,8 @@ export default function MovieDetails() {
           {movie.synopsis && <p className="mt-6 max-w-prose text-lg leading-relaxed">{movie.synopsis}</p>}
 
           <dl className="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+            <dt className="text-muted">Movie ID</dt>
+            <dd>{id}</dd>
             <dt className="text-muted">Released</dt>
             <dd>{dateFormat.format(new Date(movie.releaseDate))}</dd>
             {movie.director && (
