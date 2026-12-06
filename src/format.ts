@@ -1,4 +1,3 @@
-// Display helpers shared by the movie components.
 
 export const releaseYear = (isoDate: string) => new Date(isoDate).getFullYear()
 

@@ -1,7 +1,6 @@
 import type { Movie } from "./types"
 
-// MoviesAPI base URL: https://localhost:7017 in development (.env.development),
-// the Azure API in production builds (.env.production).
+// MoviesAPI base URL (.env.development / .env.production)
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7017"
 
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
@@ -10,9 +9,9 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return response.json() as Promise<T>
 }
 
-// GET /api/movies: every movie, without reviews.
+// GET /api/movies: all movies, no reviews
 export const getMovies = (signal?: AbortSignal) => getJson<Movie[]>("/api/movies", signal)
 
-// GET /api/movies/{id}: one movie with its published reviews.
+// GET /api/movies/{id}: movie + published reviews
 export const getMovie = (id: string, signal?: AbortSignal) =>
   getJson<Movie>(`/api/movies/${encodeURIComponent(id)}`, signal)

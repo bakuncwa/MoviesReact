@@ -4,11 +4,10 @@ import { getMovies, API_BASE_URL } from "../api"
 import MovieCard from "./MovieCard"
 
 export default function Home() {
-  const [movies, setMovies] = useState<Movie[] | null>(null) // movies from the API
+  const [movies, setMovies] = useState<Movie[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  // Fetch the movies once. The AbortController cancels the request if the component
-  // unmounts first (StrictMode mounts twice in development).
+  // Fetch once; abort on unmount
   useEffect(() => {
     const controller = new AbortController()
     getMovies(controller.signal)

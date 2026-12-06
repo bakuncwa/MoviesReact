@@ -7,8 +7,7 @@ import Home from './components/Home'
 import MovieDetails from './components/MovieDetails'
 import NotFound from './components/NotFound'
 
-// React Router in declarative mode: <BrowserRouter> + <Routes>.
-// Layout renders the shared <header>, <main> and <footer>; each page renders inside its <Outlet />.
+// Declarative routing; pages render in Layout
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

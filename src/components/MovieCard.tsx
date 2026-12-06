@@ -3,10 +3,10 @@ import { Link } from "react-router"
 import type { Movie } from "../types"
 import { formatRuntime, releaseYear } from "../format"
 
-// One movie in the Home grid. The whole card links to /movies/{id}.
+// Movie grid card, links to /movies/{id}
 export default function MovieCard({ movie }: { movie: Movie }) {
   const runtime = formatRuntime(movie.runtimeMinutes)
-  const [posterFailed, setPosterFailed] = useState(false) // dead poster URL -> title placeholder
+  const [posterFailed, setPosterFailed] = useState(false)
 
   return (
     <Link

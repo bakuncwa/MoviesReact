@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router"
 
 export default function MovieDetails() {
-  // The movie id from the URL (/movies/:id), read with React Router.
+  // Movie id from /movies/:id
   const { id } = useParams()
 
-  // Next week: fetch the movie with getMovie(id) from ../api and show its details and reviews.
+  // TODO: fetch with getMovie(id)
 
   return (
     <article className="max-w-2xl">

@@ -3,7 +3,7 @@ import Logo from "./Logo"
 
 const currentYear = new Date().getFullYear()
 
-// Page shell shared by every route: sticky <header>, <main> (the current page), <footer>.
+// Shared shell: header, main (Outlet), footer
 export default function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">

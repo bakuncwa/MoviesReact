@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Reelbox brand palette, shared with Reelbox Studio (MoviesAdmin site.css):
-   forest green + saddle brown on warm white, espresso + sage in dark mode. */
+/* Reelbox palette (light / dark), shared with Studio */
 :root {
   --rb-canvas: #faf7f0;      /* warm white */
   --rb-surface: #ffffff;
@@ -36,7 +35,7 @@
   }
 }
 
-/* Expose the palette as Tailwind utilities: bg-canvas, text-ink, border-line, text-accent, ... */
+/* Palette as Tailwind utilities */
 @theme inline {
   --color-canvas: var(--rb-canvas);
   --color-surface: var(--rb-surface);

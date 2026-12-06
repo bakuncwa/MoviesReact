@@ -1,4 +1,4 @@
-// These types match the DTOs in MoviesAPI (MoviesAPI/DTOs). Dates arrive as ISO 8601 strings.
+// Mirrors MoviesAPI DTOs; dates as ISO strings
 
 export interface Genre {
   id: number
@@ -7,8 +7,8 @@ export interface Genre {
 
 export interface AudienceRating {
   id: number
-  name: string // "PG-13"
-  description: string | null // "Parents Strongly Cautioned"
+  name: string
+  description: string | null
 }
 
 export interface Director {
@@ -29,8 +29,8 @@ export interface User {
 export interface Review {
   id: number
   movieId: number
-  rating: number // 0 to 5 in half steps
-  text: string // sanitized rich-text HTML
+  rating: number // 0-5, half steps
+  text: string // sanitized HTML
   createdAt: string
   publishedAt: string | null
   user: User | null
@@ -44,11 +44,11 @@ export interface Movie {
   runtimeMinutes: number | null
   posterImageUrl: string | null
   trailerUrl: string | null
-  averageRating: number | null // 0 to 5, null when there are no published reviews
+  averageRating: number | null // null when no reviews
   reviewCount: number
   genre: Genre
   audienceRating: AudienceRating
   director: Director | null
   studio: Studio | null
-  reviews?: Review[] // only GET /api/movies/{id} includes these
+  reviews?: Review[] // GET /api/movies/{id} only
 }

@@ -1,4 +1,4 @@
-// Reelbox film-badge mark (same artwork as Reelbox Studio's favicon) plus the wordmark.
+// Reelbox logo mark + wordmark
 export default function Logo() {
   return (
     <span className="flex items-center gap-2.5">
