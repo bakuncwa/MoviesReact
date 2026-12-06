@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Reelbox brand palette, shared with Reelbox Studio (MoviesAdmin site.css):
+   forest green + saddle brown on warm white, espresso + sage in dark mode. */
+:root {
+  --rb-canvas: #faf7f0;      /* warm white */
+  --rb-surface: #ffffff;
+  --rb-surface-2: #efe7d8;   /* sand */
+  --rb-line: rgba(74, 52, 36, 0.14);
+  --rb-ink: #2b1d14;         /* dark brown */
+  --rb-muted: #6f5b4b;
+  --rb-accent: #2f6b3a;      /* forest green */
+  --rb-accent-hover: #24552d;
+  --rb-on-accent: #ffffff;
+  --rb-earth: #8b5a2b;       /* saddle brown */
+  --rb-star: #a86b12;
+  --rb-glass: rgba(250, 247, 240, 0.82);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rb-canvas: #17120d;    /* espresso */
+    --rb-surface: #211a13;
+    --rb-surface-2: #2c2219;
+    --rb-line: rgba(240, 228, 210, 0.1);
+    --rb-ink: #f3ece0;       /* cream */
+    --rb-muted: #b3a593;
+    --rb-accent: #7fb889;    /* sage */
+    --rb-accent-hover: #98c9a0;
+    --rb-on-accent: #14100b;
+    --rb-earth: #c8915a;     /* caramel */
+    --rb-star: #e0a84a;
+    --rb-glass: rgba(23, 18, 13, 0.76);
+    color-scheme: dark;
+  }
+}
+
+/* Expose the palette as Tailwind utilities: bg-canvas, text-ink, border-line, text-accent, ... */
+@theme inline {
+  --color-canvas: var(--rb-canvas);
+  --color-surface: var(--rb-surface);
+  --color-surface-2: var(--rb-surface-2);
+  --color-line: var(--rb-line);
+  --color-ink: var(--rb-ink);
+  --color-muted: var(--rb-muted);
+  --color-accent: var(--rb-accent);
+  --color-accent-hover: var(--rb-accent-hover);
+  --color-on-accent: var(--rb-on-accent);
+  --color-earth: var(--rb-earth);
+  --color-star: var(--rb-star);
+  --color-glass: var(--rb-glass);
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
