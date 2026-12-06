@@ -1,6 +1,6 @@
-# Reelbox (React)
+# MoviesReact
 
-Public movie site for Reelbox: browse the catalog and open a movie's details. Built with React, TypeScript and Vite, styled with Tailwind CSS, and routed with React Router (declarative mode). Movie data comes from [MoviesAPI](https://github.com/bakuncwa/MoviesAPI). The movies themselves are managed in Reelbox Studio ([MoviesAdmin](https://github.com/bakuncwa/MoviesAdmin)).
+Reelbox's public movie site: browse the catalog and open a movie's details. Built with React, TypeScript and Vite, styled with Tailwind CSS, and routed with React Router (declarative mode). Movie data comes from [MoviesAPI](https://github.com/bakuncwa/MoviesAPI). The movies themselves are managed in Reelbox Studio ([MoviesAdmin](https://github.com/bakuncwa/MoviesAdmin)).
 
 ## Stack
 
