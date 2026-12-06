@@ -20,7 +20,7 @@ export default function Home() {
 
   if (error)
     return (
-      <div className="rounded-2xl border border-line bg-surface p-6">
+      <div>
         <h1 className="text-xl font-semibold">Couldn't load movies</h1>
         <p className="mt-1 text-muted">
           {error}. Is the API running at <code>{API_BASE_URL}</code>?
@@ -31,10 +31,7 @@ export default function Home() {
   return (
     <>
       <section className="mb-8">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Now showing</h1>
-        <p className="mt-2 text-lg text-muted">
-          {movies ? `${movies.length} movies, newest first.` : "Loading movies…"}
-        </p>
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Every reel, reviewed.</h1>
       </section>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5">

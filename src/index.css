@@ -55,3 +55,15 @@
 body {
   @apply bg-canvas text-ink font-sans antialiased;
 }
+
+/* Review HTML (Quill formatting) */
+.review-text p + p { margin-top: 0.75em; }
+.review-text ol, .review-text ul { margin: 0.5em 0; padding-left: 1.5em; }
+.review-text ol { list-style: decimal; }
+.review-text ul, .review-text li[data-list="bullet"] { list-style: disc; }
+.review-text .ql-align-center { text-align: center; }
+.review-text .ql-align-right { text-align: right; }
+.review-text .ql-align-justify { text-align: justify; }
+.review-text .ql-indent-1 { padding-left: 3em; }
+.review-text .ql-indent-2 { padding-left: 6em; }
+.review-text .ql-indent-3 { padding-left: 9em; }
