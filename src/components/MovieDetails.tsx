@@ -167,7 +167,7 @@ function ReviewItem({ review }: { review: Review }) {
   return (
     <li className="py-6">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-semibold">{review.user?.name ?? "Critic"}</span>
+        <span className="font-semibold">{review.user?.name ?? "Reelbox critic"}</span>
         <Stars rating={review.rating} />
         <span className="text-sm text-muted">{dateFormat.format(new Date(date))}</span>
       </div>

@@ -18,10 +18,10 @@ Reelbox's public movie site: browse the catalog and open a movie's details. Buil
 | Path | Component | What it shows |
 |---|---|---|
 | `/` | `Home` | Calls `GET /api/movies` and loops over the result as a grid of `MovieCard`s (poster, rating badge, year, runtime, genre, review average). Each card is a `<Link>` to the movie's details |
-| `/movies/:id` | `MovieDetails` | Reads `:id` with `useParams()` and displays it (fetching the movie with `getMovie(id)` comes next) |
+| `/movies/:id` | `MovieDetails` | Reads `:id` with `useParams()`, calls `GET /api/movies/{id}` via `getMovie(id)`, and shows the poster, details (rating, runtime, genre, director, studio, trailer) and the published critic reviews, each with the critic's name, star rating and date |
 | `*` | `NotFound` | 404 page |
 
-Every route renders inside `Layout`, which provides the shared `<header>` (logo + nav), `<main>` and `<footer>`.
+Every route renders inside `Layout`, which provides the shared `<header>` (logo linking home), `<main>` and `<footer>`.
 
 ## Project structure
 

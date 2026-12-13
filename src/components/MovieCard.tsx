@@ -45,7 +45,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
             <>
               <span className="text-star">★</span>{" "}
               <span className="font-semibold">{movie.averageRating.toFixed(1)}</span>
-              <span className="text-muted"> ({movie.reviewCount})</span>
+              <span className="text-muted"> / 5 ({movie.reviewCount})</span>
             </>
           ) : (
             <span className="text-muted">No reviews yet</span>
