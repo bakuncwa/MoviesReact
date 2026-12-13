@@ -1,33 +1,16 @@
-import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import DOMPurify from "dompurify"
 import type { Movie, Review } from "../types"
-import { getMovie } from "../api"
+import { useApi } from "../api"
 import { formatRuntime, releaseYear } from "../format"
+import Poster from "./Poster"
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "long" })
 
-// Movie page: details + published reviews
+// /movies/:id: details + published reviews
 export default function MovieDetails() {
-  const { id } = useParams()
-  // Result keyed by id, so a new id shows the loading state
-  const [result, setResult] = useState<{ id: string; movie?: Movie; error?: string } | null>(null)
-  const current = result?.id === id ? result : null
-  const movie = current?.movie ?? null
-  const error = current?.error ?? null
-
-  // Fetch on id change; abort on unmount
-  useEffect(() => {
-    if (!id) return
-    const controller = new AbortController()
-    getMovie(id, controller.signal)
-      .then((movie) => setResult({ id, movie }))
-      .catch((err: Error) => {
-        if (err.name !== "AbortError")
-          setResult({ id, error: err.message.startsWith("404") ? "Movie not found" : err.message })
-      })
-    return () => controller.abort()
-  }, [id])
+  const { id = "" } = useParams()
+  const { data: movie, error } = useApi<Movie>(`/api/movies/${encodeURIComponent(id)}`)
 
   const back = (
     <Link to="/" className="text-sm font-medium text-accent hover:text-accent-hover">
@@ -40,7 +23,7 @@ export default function MovieDetails() {
       <div>
         {back}
         <h1 className="mt-4 text-xl font-semibold">Couldn't load this movie</h1>
-        <p className="mt-1 text-muted">{error}</p>
+        <p className="mt-1 text-muted">{error.startsWith("404") ? "Movie not found" : error}</p>
       </div>
     )
 
@@ -67,7 +50,9 @@ export default function MovieDetails() {
       {back}
 
       <div className="mt-6 grid gap-8 md:grid-cols-[18rem_1fr]">
-        <Poster movie={movie} />
+        <div className="relative aspect-[2/3] w-full max-w-72 overflow-hidden rounded-2xl bg-surface-2">
+          <Poster key={movie.id} movie={movie} />
+        </div>
 
         <div>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{movie.title}</h1>
@@ -142,26 +127,6 @@ export default function MovieDetails() {
   )
 }
 
-function Poster({ movie }: { movie: Movie }) {
-  const [failed, setFailed] = useState(false)
-  return (
-    <div className="relative aspect-[2/3] w-full max-w-72 overflow-hidden rounded-2xl bg-surface-2">
-      {movie.posterImageUrl && !failed ? (
-        <img
-          src={movie.posterImageUrl}
-          alt={`${movie.title} poster`}
-          onError={() => setFailed(true)}
-          className="absolute inset-0 size-full object-cover"
-        />
-      ) : (
-        <div className="flex size-full items-center justify-center p-4 text-center text-lg font-semibold text-muted">
-          {movie.title}
-        </div>
-      )}
-    </div>
-  )
-}
-
 function ReviewItem({ review }: { review: Review }) {
   const date = review.publishedAt ?? review.createdAt
   return (
@@ -171,7 +136,7 @@ function ReviewItem({ review }: { review: Review }) {
         <Stars rating={review.rating} />
         <span className="text-sm text-muted">{dateFormat.format(new Date(date))}</span>
       </div>
-      {/* Sanitized by Studio on save; purified again before render */}
+      {/* Studio HTML, re-sanitized */}
       <div
         className="review-text mt-2 max-w-prose leading-relaxed"
         dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(review.text) }}
@@ -180,7 +145,7 @@ function ReviewItem({ review }: { review: Review }) {
   )
 }
 
-// 0-5, half steps
+// 0-5 stars, half steps
 function Stars({ rating }: { rating: number }) {
   return (
     <span className="text-star" aria-label={`${rating} out of 5`}>

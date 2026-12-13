@@ -1,4 +1,4 @@
-// Mirrors MoviesAPI DTOs; dates as ISO strings
+// MoviesAPI DTOs (dates as ISO strings)
 
 export interface Genre {
   id: number
@@ -29,7 +29,7 @@ export interface User {
 export interface Review {
   id: number
   movieId: number
-  rating: number // 0-5, half steps
+  rating: number // 0-5
   text: string // sanitized HTML
   createdAt: string
   publishedAt: string | null
@@ -50,5 +50,5 @@ export interface Movie {
   audienceRating: AudienceRating
   director: Director | null
   studio: Studio | null
-  reviews?: Review[] // GET /api/movies/{id} only
+  reviews?: Review[] // /api/movies/{id} only
 }

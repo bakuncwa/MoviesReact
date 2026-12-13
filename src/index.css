@@ -1,62 +1,46 @@
 @import "tailwindcss";
 
-/* Reelbox palette (light / dark), shared with Studio */
-:root {
-  --rb-canvas: #faf7f0;      /* warm white */
-  --rb-surface: #ffffff;
-  --rb-surface-2: #efe7d8;   /* sand */
-  --rb-line: rgba(74, 52, 36, 0.14);
-  --rb-ink: #2b1d14;         /* dark brown */
-  --rb-muted: #6f5b4b;
-  --rb-accent: #2f6b3a;      /* forest green */
-  --rb-accent-hover: #24552d;
-  --rb-on-accent: #ffffff;
-  --rb-earth: #8b5a2b;       /* saddle brown */
-  --rb-star: #a86b12;
-  --rb-glass: rgba(250, 247, 240, 0.82);
-  color-scheme: light;
+/* Reelbox palette (light) */
+@theme {
+  --color-canvas: #faf7f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #efe7d8;
+  --color-line: rgba(74, 52, 36, 0.14);
+  --color-ink: #2b1d14;
+  --color-muted: #6f5b4b;
+  --color-accent: #2f6b3a;
+  --color-accent-hover: #24552d;
+  --color-on-accent: #ffffff;
+  --color-star: #a86b12;
+  --color-glass: rgba(250, 247, 240, 0.82);
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+:root { color-scheme: light; }
+
+/* Dark */
 @media (prefers-color-scheme: dark) {
   :root {
-    --rb-canvas: #17120d;    /* espresso */
-    --rb-surface: #211a13;
-    --rb-surface-2: #2c2219;
-    --rb-line: rgba(240, 228, 210, 0.1);
-    --rb-ink: #f3ece0;       /* cream */
-    --rb-muted: #b3a593;
-    --rb-accent: #7fb889;    /* sage */
-    --rb-accent-hover: #98c9a0;
-    --rb-on-accent: #14100b;
-    --rb-earth: #c8915a;     /* caramel */
-    --rb-star: #e0a84a;
-    --rb-glass: rgba(23, 18, 13, 0.76);
     color-scheme: dark;
+    --color-canvas: #17120d;
+    --color-surface: #211a13;
+    --color-surface-2: #2c2219;
+    --color-line: rgba(240, 228, 210, 0.1);
+    --color-ink: #f3ece0;
+    --color-muted: #b3a593;
+    --color-accent: #7fb889;
+    --color-accent-hover: #98c9a0;
+    --color-on-accent: #14100b;
+    --color-star: #e0a84a;
+    --color-glass: rgba(23, 18, 13, 0.76);
   }
-}
-
-/* Palette as Tailwind utilities */
-@theme inline {
-  --color-canvas: var(--rb-canvas);
-  --color-surface: var(--rb-surface);
-  --color-surface-2: var(--rb-surface-2);
-  --color-line: var(--rb-line);
-  --color-ink: var(--rb-ink);
-  --color-muted: var(--rb-muted);
-  --color-accent: var(--rb-accent);
-  --color-accent-hover: var(--rb-accent-hover);
-  --color-on-accent: var(--rb-on-accent);
-  --color-earth: var(--rb-earth);
-  --color-star: var(--rb-star);
-  --color-glass: var(--rb-glass);
-  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
 }
 
-/* Review HTML (Quill formatting) */
+/* Review HTML (Quill) */
 .review-text p + p { margin-top: 0.75em; }
 .review-text ol, .review-text ul { margin: 0.5em 0; padding-left: 1.5em; }
 .review-text ol { list-style: decimal; }

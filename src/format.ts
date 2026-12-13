@@ -1,4 +1,3 @@
-
 export const releaseYear = (isoDate: string) => new Date(isoDate).getFullYear()
 
 // 135 -> "2h 15m"

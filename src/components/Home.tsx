@@ -1,22 +1,10 @@
-import { useEffect, useState } from "react"
 import type { Movie } from "../types"
-import { getMovies, API_BASE_URL } from "../api"
+import { API_BASE_URL, useApi } from "../api"
 import MovieCard from "./MovieCard"
 
+// /: all movies
 export default function Home() {
-  const [movies, setMovies] = useState<Movie[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  // Fetch once; abort on unmount
-  useEffect(() => {
-    const controller = new AbortController()
-    getMovies(controller.signal)
-      .then(setMovies)
-      .catch((err: Error) => {
-        if (err.name !== "AbortError") setError(err.message)
-      })
-    return () => controller.abort()
-  }, [])
+  const { data: movies, error } = useApi<Movie[]>("/api/movies")
 
   if (error)
     return (

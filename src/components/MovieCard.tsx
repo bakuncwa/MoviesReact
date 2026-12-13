@@ -1,12 +1,11 @@
-import { useState } from "react"
 import { Link } from "react-router"
 import type { Movie } from "../types"
 import { formatRuntime, releaseYear } from "../format"
+import Poster from "./Poster"
 
-// Movie grid card, links to /movies/{id}
+// Grid card -> /movies/{id}
 export default function MovieCard({ movie }: { movie: Movie }) {
   const runtime = formatRuntime(movie.runtimeMinutes)
-  const [posterFailed, setPosterFailed] = useState(false)
 
   return (
     <Link
@@ -14,19 +13,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-accent"
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-surface-2">
-        {movie.posterImageUrl && !posterFailed ? (
-          <img
-            src={movie.posterImageUrl}
-            alt={`${movie.title} poster`}
-            loading="lazy"
-            onError={() => setPosterFailed(true)}
-            className="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex size-full items-center justify-center p-4 text-center text-lg font-semibold text-muted">
-            {movie.title}
-          </div>
-        )}
+        <Poster movie={movie} className="transition duration-300 group-hover:scale-105" />
         <span className="absolute top-2 left-2 rounded-md bg-black/70 px-2 py-0.5 text-xs font-semibold text-white">
           {movie.audienceRating.name}
         </span>

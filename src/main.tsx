@@ -7,7 +7,7 @@ import Home from './components/Home'
 import MovieDetails from './components/MovieDetails'
 import NotFound from './components/NotFound'
 
-// Declarative routing; pages render in Layout
+// Routes; every page renders inside Layout
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

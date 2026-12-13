@@ -8,7 +8,7 @@ Reelbox's public movie site: browse the catalog and open a movie's details. Buil
 |---|---|
 | Build / dev server | Vite (`npm run dev` on http://localhost:5173) |
 | UI | React 19 + TypeScript |
-| CSS framework | Tailwind CSS v4 (`@tailwindcss/vite`), with the Reelbox palette defined as theme tokens in `src/index.css` |
+| CSS framework | Tailwind CSS v4 (`@tailwindcss/vite`), with the Reelbox palette as `@theme` colors (light and dark) in `src/index.css` |
 | Routing | React Router, declarative mode (`<BrowserRouter>` / `<Routes>` / `<Route>`) |
 | Font | Outfit (Google Fonts) |
 | Lint | oxlint (`npm run lint`) |
@@ -17,8 +17,8 @@ Reelbox's public movie site: browse the catalog and open a movie's details. Buil
 
 | Path | Component | What it shows |
 |---|---|---|
-| `/` | `Home` | Calls `GET /api/movies` and loops over the result as a grid of `MovieCard`s (poster, rating badge, year, runtime, genre, review average). Each card is a `<Link>` to the movie's details |
-| `/movies/:id` | `MovieDetails` | Reads `:id` with `useParams()`, calls `GET /api/movies/{id}` via `getMovie(id)`, and shows the poster, details (rating, runtime, genre, director, studio, trailer) and the published critic reviews, each with the critic's name, star rating and date |
+| `/` | `Home` | Calls `GET /api/movies` (via `useApi`) and loops over the result as a grid of `MovieCard`s (poster, rating badge, year, runtime, genre, review average). Each card is a `<Link>` to the movie's details |
+| `/movies/:id` | `MovieDetails` | Reads `:id` with `useParams()`, calls `GET /api/movies/{id}` (via `useApi`), and shows the poster, details (rating, runtime, genre, director, studio, trailer) and the published critic reviews, each with the critic's name, star rating and date |
 | `*` | `NotFound` | 404 page |
 
 Every route renders inside `Layout`, which provides the shared `<header>` (logo linking home), `<main>` and `<footer>`.
@@ -27,17 +27,17 @@ Every route renders inside `Layout`, which provides the shared `<header>` (logo 
 
 ```
 src/
-  main.tsx              Router setup (declarative mode)
-  index.css             Tailwind import + Reelbox colors (light and dark) and font
-  api.ts                API base URL and fetch helpers (getMovies, getMovie)
-  types.ts              TypeScript types matching the MoviesAPI DTOs
-  format.ts             Display helpers (release year, runtime)
+  main.tsx              Routes (declarative mode)
+  index.css             Tailwind + Reelbox palette (light/dark), font, review HTML styles
+  api.ts                API base URL + useApi hook (fetch, abort, error)
+  types.ts              MoviesAPI DTO types
+  format.ts             Release year, runtime
   components/
-    Layout.tsx          <header>, <main> with <Outlet />, <footer>
-    Logo.tsx            Film-badge mark + wordmark
-    Home.tsx            Movie list
-    MovieCard.tsx       One movie in the list
-    MovieDetails.tsx    Movie detail page
+    Layout.tsx          Header (logo), <Outlet />, footer
+    Home.tsx            Movie grid
+    MovieCard.tsx       Movie card
+    Poster.tsx          Poster image with title fallback
+    MovieDetails.tsx    Movie details + critic reviews
     NotFound.tsx        404 page
 ```
 
